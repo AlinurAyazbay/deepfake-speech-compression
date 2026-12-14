@@ -1,0 +1,98 @@
+{
+  "SEED": 42,
+  "QUOTA": {
+    "train": {
+      "bonafide": 1000,
+      "spoof": 1000
+    },
+    "dev": {
+      "bonafide": 500,
+      "spoof": 500
+    },
+    "eval": {
+      "clean_bonafide": 400,
+      "clean_spoof": 400
+    }
+  },
+  "EVAL_EXTRA_PER_CODEC": 60,
+  "TARS": {
+    "train": [
+      "flac_T_aa.tar",
+      "flac_T_ab.tar",
+      "flac_T_ac.tar"
+    ],
+    "dev": [
+      "flac_D_aa.tar",
+      "flac_D_ab.tar"
+    ],
+    "eval": [
+      "flac_E_aa.tar",
+      "flac_E_ab.tar",
+      "flac_E_ac.tar"
+    ]
+  },
+  "SR": 16000,
+  "CLIP_SEC": 4.0,
+  "N_MELS": 64,
+  "N_FFT": 512,
+  "HOP": 160,
+  "WIN": 400,
+  "CODECS": {
+    "clean": null,
+    "mp3_64k": [
+      [
+        "-c:a",
+        "libmp3lame",
+        "-b:a",
+        "64k"
+      ],
+      "mp3"
+    ],
+    "mp3_16k": [
+      [
+        "-c:a",
+        "libmp3lame",
+        "-b:a",
+        "16k"
+      ],
+      "mp3"
+    ],
+    "aac_32k": [
+      [
+        "-c:a",
+        "aac",
+        "-b:a",
+        "32k"
+      ],
+      "adts"
+    ],
+    "opus_24k": [
+      [
+        "-c:a",
+        "libopus",
+        "-b:a",
+        "24k"
+      ],
+      "ogg"
+    ],
+    "opus_8k": [
+      [
+        "-c:a",
+        "libopus",
+        "-b:a",
+        "8k"
+      ],
+      "ogg"
+    ]
+  },
+  "CNN_EPOCHS": 20,
+  "CNN_BATCH": 64,
+  "CNN_LR": 0.001,
+  "LR_C_GRID": [
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "N_BOOT": 500
+}
